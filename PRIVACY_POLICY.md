@@ -2,7 +2,7 @@
 
 **Effective Date:** December 14, 2026  
 **Application:** Fitness MCP (`com.fitnessmcp.app`)  
-**Contact:** GitHub Issues at https://github.com/ophiry/fitness-mcp-releases/issues
+**Contact:** GitHub Issues at https://github.com/ophiry/fitness-mcp/issues
 
 ---
 

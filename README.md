@@ -13,19 +13,20 @@
 
 ## Overview
 
-**Fitness MCP** (`com.fitnessmcp.app`) is an Android companion application designed for personal **general fitness and wellness** tracking. It collects read-only activity, workout, sleep, and body-composition metrics from supported on-device health platforms and lets users analyze their own trends using AI assistants via the **Model Context Protocol (MCP)**.
+**Fitness MCP** (`com.fitnessmcp.app`) is an Android companion application designed for personal **general fitness and wellness** tracking. It collects read-only activity, workout, sleep, and body-composition metrics from on-device health platforms and lets users analyze their own trends using AI assistants via the **Model Context Protocol (MCP)**.
 
-### Supported & Modular Data Sources
+### Data Sources & Roadmap
 Fitness MCP keeps every data source strictly separate (never fusing or double-counting records across providers):
-- **Android Health Connect** — Steps, workouts, heart rate, resting heart rate, HRV, VO2 max, sleep sessions & stages, smart-scale body composition (weight, body fat, lean mass, bone mass, body water, BMR, height), blood oxygen, respiratory rate, hydration, and nutrition.
-- **Samsung Health** *(Partner SDK Edition)* — Direct read-only integration with Samsung Health for workouts, high-resolution exercise telemetry, sleep stages, body composition, heart rate, and Energy Score.
-- **Modular Architecture** — Designed so additional fitness and wearable providers can be plugged in independently without altering existing sources.
+- **Android Health Connect (Available Now):** Steps, workouts, heart rate, resting heart rate, HRV, VO2 max, sleep sessions & stages, smart-scale body composition (weight, body fat, lean mass, bone mass, body water, BMR, height), blood oxygen, respiratory rate, hydration, and nutrition.
+- **Direct Samsung Health Integration (Planned — Not Yet Shipped):** Direct read-only integration with the Samsung Health Data SDK (including high-resolution workout telemetry, sleep stages, body composition, and Energy Score) is **not yet included in the current public release** and is planned pending official Samsung Health Partner Program review and release approval.
+  - *In the meantime, Samsung Health users can sync their fitness data through Android Health Connect (**Samsung Health → Settings → Health Connect**).*
+- **Modular Architecture:** Designed so additional fitness and wearable providers can be plugged in independently without altering existing sources.
 
 ---
 
 ## Privacy & Data Ownership
 
-- **Read-Only Access:** Fitness MCP never modifies, overwrites, or deletes data in Health Connect or Samsung Health.
+- **Read-Only Access:** Fitness MCP never modifies, overwrites, or deletes data in Health Connect or any connected health platform.
 - **On-Device by Default:** All collected records are stored locally on your Android device in an isolated app database.
 - **User-Owned Cloud Sync (Optional):** To query your fitness history from web or desktop AI assistants (Claude, ChatGPT, Gemini CLI, Cursor, etc.), you may optionally connect your own personal **Neon PostgreSQL** database directly from the app. Your data flows directly from your phone to **your** Neon account—never through any developer-operated server.
 - **Zero Tracking or Ads:** No third-party analytics, advertising SDKs, or telemetry.
@@ -37,7 +38,7 @@ Fitness MCP keeps every data source strictly separate (never fusing or double-co
 
 ## Download
 
-- **Latest Release (Android APK):** https://github.com/ophiry/fitness-mcp-releases/releases/tag/latest
+- **Latest Release (Android APK — Health Connect Edition):** https://github.com/ophiry/fitness-mcp/releases/tag/latest
 - Requires **Android 10 (API 29) or higher**.
 - Includes a built-in update checker (**Updates** icon in the top bar) to stay up to date automatically.
 
@@ -45,9 +46,8 @@ Fitness MCP keeps every data source strictly separate (never fusing or double-co
 
 ## Quick Start
 
-1. **Install Fitness MCP** from the [Latest Release](https://github.com/ophiry/fitness-mcp-releases/releases/tag/latest).
+1. **Install Fitness MCP** from the [Latest Release](https://github.com/ophiry/fitness-mcp/releases/tag/latest).
 2. **Grant Read-Only Permissions** on the **Sources** tab for the metrics you want to inspect.
-   - *(Tip for Galaxy Watch / Samsung Health users on the Health Connect edition: enable **Samsung Health → Settings → Health Connect** to sync your watch and smart-scale data into Health Connect automatically.)*
 3. **Collect & Inspect Locally:** Tap **7d / 30d / 90d / 1y** on the **Sources** tab and inspect your per-metric coverage under **Show All Metrics (Data Transparency)**.
 4. **Optional — Connect to AI Assistants via Neon Remote MCP:**
    - Open the **Neon** tab and tap **Create & Claim Neon Database (One Click)** (or connect an existing Neon database).
@@ -66,4 +66,4 @@ To help AI assistants immediately understand the `health_data` PostgreSQL schema
 
 ## Support
 
-Fitness MCP is built as an independent personal wellness project. If you find it useful, feedback and issue reports are always welcome in this repository!
+Fitness MCP is built as an independent personal wellness project. Feedback and issue reports are always welcome in [Issues](https://github.com/ophiry/fitness-mcp/issues)!
