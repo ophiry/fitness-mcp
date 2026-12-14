@@ -1,0 +1,69 @@
+<p align="center">
+  <img src="assets/app-icon.jpg" alt="Fitness MCP Logo" width="128" />
+</p>
+
+<h1 align="center">Fitness MCP</h1>
+
+<p align="center">
+  <strong>Personal fitness & wellness data bridge for AI assistants on Android.</strong><br/>
+  Read-only · Privacy-first · User-owned data · Modular multi-source design
+</p>
+
+---
+
+## Overview
+
+**Fitness MCP** (`com.fitnessmcp.app`) is an Android companion application designed for personal **general fitness and wellness** tracking. It collects read-only activity, workout, sleep, and body-composition metrics from supported on-device health platforms and lets users analyze their own trends using AI assistants via the **Model Context Protocol (MCP)**.
+
+### Supported & Modular Data Sources
+Fitness MCP keeps every data source strictly separate (never fusing or double-counting records across providers):
+- **Android Health Connect** — Steps, workouts, heart rate, resting heart rate, HRV, VO2 max, sleep sessions & stages, smart-scale body composition (weight, body fat, lean mass, bone mass, body water, BMR, height), blood oxygen, respiratory rate, hydration, and nutrition.
+- **Samsung Health** *(Partner SDK Edition)* — Direct read-only integration with Samsung Health for workouts, high-resolution exercise telemetry, sleep stages, body composition, heart rate, and Energy Score.
+- **Modular Architecture** — Designed so additional fitness and wearable providers can be plugged in independently without altering existing sources.
+
+---
+
+## Privacy & Data Ownership
+
+- **Read-Only Access:** Fitness MCP never modifies, overwrites, or deletes data in Health Connect or Samsung Health.
+- **On-Device by Default:** All collected records are stored locally on your Android device in an isolated app database.
+- **User-Owned Cloud Sync (Optional):** To query your fitness history from web or desktop AI assistants (Claude, ChatGPT, Gemini CLI, Cursor, etc.), you may optionally connect your own personal **Neon PostgreSQL** database directly from the app. Your data flows directly from your phone to **your** Neon account—never through any developer-operated server.
+- **Zero Tracking or Ads:** No third-party analytics, advertising SDKs, or telemetry.
+- **Full Privacy Policy:** See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
+
+> **General Wellness Notice:** Fitness MCP is intended strictly for personal fitness, activity, and general wellness insights. It is **not** a medical device and is not intended to diagnose, treat, cure, or prevent any disease or medical condition.
+
+---
+
+## Download
+
+- **Latest Release (Android APK):** https://github.com/ophiry/fitness-mcp-releases/releases/tag/latest
+- Requires **Android 10 (API 29) or higher**.
+- Includes a built-in update checker (**Updates** icon in the top bar) to stay up to date automatically.
+
+---
+
+## Quick Start
+
+1. **Install Fitness MCP** from the [Latest Release](https://github.com/ophiry/fitness-mcp-releases/releases/tag/latest).
+2. **Grant Read-Only Permissions** on the **Sources** tab for the metrics you want to inspect.
+   - *(Tip for Galaxy Watch / Samsung Health users on the Health Connect edition: enable **Samsung Health → Settings → Health Connect** to sync your watch and smart-scale data into Health Connect automatically.)*
+3. **Collect & Inspect Locally:** Tap **7d / 30d / 90d / 1y** on the **Sources** tab and inspect your per-metric coverage under **Show All Metrics (Data Transparency)**.
+4. **Optional — Connect to AI Assistants via Neon Remote MCP:**
+   - Open the **Neon** tab and tap **Create & Claim Neon Database (One Click)** (or connect an existing Neon database).
+   - Tap **Sync Now** (and optionally enable background hourly sync).
+   - Open the **Connect MCP** tab to copy the Remote MCP URL (`https://mcp.neon.tech/mcp`) and pre-filled AI instructions.
+
+---
+
+## AI Agent Skill
+
+To help AI assistants immediately understand the `health_data` PostgreSQL schema—including pre-built coaching views (`v_daily_dashboard`, `v_weekly_trends`, `v_workouts`, `v_workout_telemetry`, `v_sleep_sessions`, `v_body_composition`) and lossless `raw_payload` fields—use the included Agent Skill:
+
+- **[skills/fitness-mcp/SKILL.md](skills/fitness-mcp/SKILL.md)**
+
+---
+
+## Support
+
+Fitness MCP is built as an independent personal wellness project. If you find it useful, feedback and issue reports are always welcome in this repository!
