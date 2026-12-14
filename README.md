@@ -9,6 +9,14 @@
   Read-only · Privacy-first · User-owned data · Modular multi-source design
 </p>
 
+<p align="center">
+  <a href="https://github.com/ophiry/fitness-mcp/releases/tag/latest"><strong>⬇️ Download Latest Release (Android APK)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="PRIVACY_POLICY.md">Privacy Policy</a>
+  &nbsp;·&nbsp;
+  <a href="skills/fitness-mcp/SKILL.md">AI Agent Skill</a>
+</p>
+
 ---
 
 ## Overview
