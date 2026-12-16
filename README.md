@@ -15,6 +15,8 @@
   <a href="PRIVACY_POLICY.md">Privacy Policy</a>
   &nbsp;·&nbsp;
   <a href="skills/fitness-mcp/SKILL.md">AI Agent Skill</a>
+  &nbsp;·&nbsp;
+  <a href="https://ko-fi.com/ophiryoktan">☕ Support on Ko-fi</a>
 </p>
 
 ---
@@ -74,4 +76,8 @@ To help AI assistants immediately understand the `health_data` PostgreSQL schema
 
 ## Support
 
-Fitness MCP is built as an independent personal wellness project. Feedback and issue reports are always welcome in [Issues](https://github.com/ophiry/fitness-mcp/issues)!
+Fitness MCP is free, private, ad-free, and built as an independent personal wellness project. If you find it useful and want to support ongoing development:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ophiryoktan)
+
+Feedback and issue reports are always welcome in [Issues](https://github.com/ophiry/fitness-mcp/issues)!
